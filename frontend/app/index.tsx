@@ -144,7 +144,7 @@ export default function Index() {
           </View>
         </View>
 
-        <View style={styles.adjustButtons}>
+        <View style={[styles.adjustButtons, { marginVertical: 16 }]}>
           <TouchableOpacity
             style={styles.adjustButton}
             onPress={() => adjustScore(1, -1)}
@@ -201,19 +201,38 @@ export default function Index() {
 
       {/* Player 2 Section (Bottom - Rotated) */}
       <View style={[styles.playerSection, styles.player2Section]}>
-        <View style={styles.adjustButtons}>
-          <TouchableOpacity
-            style={styles.adjustButton}
-            onPress={() => adjustScore(2, 1)}
-          >
-            <Ionicons name="add" size={28} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.adjustButton}
-            onPress={() => adjustScore(2, -1)}
-          >
-            <Ionicons name="remove" size={28} color="#fff" />
-          </TouchableOpacity>
+        <View style={styles.player2Header}>
+          <View style={styles.adjustButtons}>
+            <TouchableOpacity
+              style={styles.adjustButton}
+              onPress={() => adjustScore(2, 1)}
+            >
+              <Ionicons name="add" size={28} color="#fff" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.adjustButton}
+              onPress={() => adjustScore(2, -1)}
+            >
+              <Ionicons name="remove" size={28} color="#fff" />
+            </TouchableOpacity>
+          </View>
+
+          <View style={styles.scoreDisplay}>
+            <Text style={styles.score}>{player2Score}</Text>
+            <Text style={styles.playerName}>{player2Name}</Text>
+          </View>
+
+          <View style={styles.headerButtons}>
+            <TouchableOpacity style={styles.iconButton} onPress={resetMatch}>
+              <Ionicons name="refresh" size={24} color="#ff6b00" />
+            </TouchableOpacity>
+            <TouchableOpacity
+              style={styles.iconButton}
+              onPress={() => setShowHistory(true)}
+            >
+              <Ionicons name="list" size={24} color="#ff6b00" />
+            </TouchableOpacity>
+          </View>
         </View>
 
         <View style={styles.finishButtons}>
@@ -248,24 +267,6 @@ export default function Index() {
             <Text style={styles.finishButtonText}>SPIN</Text>
             <Text style={styles.finishPoints}>+1</Text>
           </TouchableOpacity>
-        </View>
-
-        <View style={styles.headerRow}>
-          <View style={styles.headerButtons}>
-            <TouchableOpacity style={styles.iconButton} onPress={resetMatch}>
-              <Ionicons name="refresh" size={24} color="#ff6b00" />
-            </TouchableOpacity>
-            <TouchableOpacity
-              style={styles.iconButton}
-              onPress={() => setShowHistory(true)}
-            >
-              <Ionicons name="list" size={24} color="#ff6b00" />
-            </TouchableOpacity>
-          </View>
-          <View style={styles.scoreDisplay}>
-            <Text style={styles.score}>{player2Score}</Text>
-            <Text style={styles.playerName}>{player2Name}</Text>
-          </View>
         </View>
       </View>
 
@@ -384,8 +385,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     justifyContent: 'center',
-    marginVertical: 16,
     zIndex: 10,
+  },
+  player2Header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
   },
   adjustButton: {
     width: 60,
