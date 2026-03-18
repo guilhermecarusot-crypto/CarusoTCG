@@ -303,6 +303,7 @@ const styles = StyleSheet.create({
   playerSection: {
     flex: 1,
     padding: 16,
+    paddingBottom: 24,
     justifyContent: 'space-between',
     zIndex: 1,
   },
@@ -345,15 +346,16 @@ const styles = StyleSheet.create({
     borderColor: '#333',
   },
   finishButtons: {
-    gap: 12,
+    gap: 8,
+    marginBottom: 12,
   },
   finishButton: {
     borderRadius: 12,
-    padding: 16,
+    padding: 12,
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
-    minHeight: 60,
+    minHeight: 52,
   },
   spinButton: {
     backgroundColor: '#4CAF50',
@@ -396,11 +398,12 @@ const styles = StyleSheet.create({
     borderColor: '#ff6b00',
   },
   divider: {
-    height: 60,
+    height: 100,
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#1a1a1a',
     zIndex: 0,
+    marginVertical: 12,
   },
   dividerText: {
     fontSize: 24,
