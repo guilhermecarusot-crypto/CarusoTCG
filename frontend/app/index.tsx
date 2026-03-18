@@ -144,6 +144,21 @@ export default function Index() {
           </View>
         </View>
 
+        <View style={styles.adjustButtons}>
+          <TouchableOpacity
+            style={styles.adjustButton}
+            onPress={() => adjustScore(1, -1)}
+          >
+            <Ionicons name="remove" size={28} color="#fff" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            style={styles.adjustButton}
+            onPress={() => adjustScore(1, 1)}
+          >
+            <Ionicons name="add" size={28} color="#fff" />
+          </TouchableOpacity>
+        </View>
+
         <View style={styles.finishButtons}>
           <TouchableOpacity
             style={[styles.finishButton, styles.spinButton]}
@@ -175,21 +190,6 @@ export default function Index() {
           >
             <Text style={styles.finishButtonText}>XTREME</Text>
             <Text style={styles.finishPoints}>+3</Text>
-          </TouchableOpacity>
-        </View>
-
-        <View style={styles.adjustButtons}>
-          <TouchableOpacity
-            style={styles.adjustButton}
-            onPress={() => adjustScore(1, -1)}
-          >
-            <Ionicons name="remove" size={28} color="#fff" />
-          </TouchableOpacity>
-          <TouchableOpacity
-            style={styles.adjustButton}
-            onPress={() => adjustScore(1, 1)}
-          >
-            <Ionicons name="add" size={28} color="#fff" />
           </TouchableOpacity>
         </View>
       </View>
