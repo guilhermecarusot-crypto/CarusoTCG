@@ -55,9 +55,15 @@ export default function Index() {
     if (player === 1) {
       const newScore = Math.max(0, Math.min(6, player1Score + delta));
       setPlayer1Score(newScore);
+      if (newScore >= 4) {
+        setTimeout(() => checkWinner(newScore, player2Score), 500);
+      }
     } else {
       const newScore = Math.max(0, Math.min(6, player2Score + delta));
       setPlayer2Score(newScore);
+      if (newScore >= 4) {
+        setTimeout(() => checkWinner(player1Score, newScore), 500);
+      }
     }
   };
 
@@ -298,6 +304,7 @@ const styles = StyleSheet.create({
     flex: 1,
     padding: 16,
     justifyContent: 'space-between',
+    zIndex: 1,
   },
   player2Section: {
     transform: [{ rotate: '180deg' }],
@@ -375,6 +382,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     justifyContent: 'center',
+    marginVertical: 16,
+    zIndex: 10,
   },
   adjustButton: {
     width: 60,
@@ -391,6 +400,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     backgroundColor: '#1a1a1a',
+    zIndex: 0,
   },
   dividerText: {
     fontSize: 24,
